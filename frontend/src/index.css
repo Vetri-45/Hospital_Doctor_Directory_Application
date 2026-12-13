@@ -1,0 +1,399 @@
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  color: #222;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px;
+  background: #1e293b;
+  color: white;
+  font-size: 20px;
+}
+
+.navbar div {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.badge {
+  font-size: 14px;
+  opacity: 0.85;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+.htag {
+  text-align: center;
+  color: #061b47;
+  margin: 30px 16px;
+  padding-top: 30px;
+ 
+}
+
+.doc {
+  text-align: center;
+  color: #061b47;
+  margin: 30px 0;
+}
+
+/* =========================
+   MAIN DOCTOR PAGE LAYOUT
+   Form LEFT - Table RIGHT
+========================= */
+
+/* Add className="doctor-layout" to the
+   wrapper containing the form and table. */
+.doctor-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.8fr);
+  align-items: start;
+  gap: 32px;
+  width: 100%;
+  max-width: 1550px;
+  margin: 30px auto;
+  padding: 0 30px;
+}
+
+/* =========================
+   CARDS
+========================= */
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 500px;
+  margin: 30px auto;
+  padding: 30px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(8px);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.card:hover {
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+
+.auth {
+  margin: 30px auto;
+  margin-top: 150px;
+  margin: 30px auto;
+  
+    position: relative;
+    top: 350px;
+    width: 100%;
+    max-width: 500px;
+    right: 400px;
+}
+
+.auth h2 {
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+/* Doctor form card */
+.doctor-form {
+  position: relative;
+  top: 130px;
+  right: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 30px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(2px);
+}
+
+/* =========================
+   FORMS AND INPUTS
+========================= */
+.auth form,
+.doctor-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 13px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.96);
+  color: #222;
+  font-family: inherit;
+  font-size: 15px;
+  outline: none;
+  
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+}
+
+/* =========================
+   BUTTONS AND ANIMATIONS
+========================= */
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 7px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Smooth lift and shadow */
+button:hover:not(:disabled) {
+  background: #1d4ed8;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.28);
+}
+
+/* Click animation */
+button:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+button:focus-visible {
+  outline: 3px solid rgba(37, 99, 235, 0.35);
+  outline-offset: 3px;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Edit button */
+button.secondary {
+  background: #64748b;
+}
+
+button.secondary:hover:not(:disabled) {
+  background: #475569;
+  box-shadow: 0 6px 15px rgba(71, 85, 105, 0.25);
+}
+
+/* Delete button */
+button.danger {
+  background: #dc2626;
+}
+
+button.danger:hover:not(:disabled) {
+  background: #b91c1c;
+  box-shadow: 0 6px 15px rgba(220, 38, 38, 0.25);
+}
+
+/* =========================
+   DOCTOR TABLE
+========================= */
+.doctor-table-wrapper {
+    width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  margin: 0;
+  border-radius: 10px;
+  
+  box-shadow: 0 30px 30px rgba(0, 0, 0, 0.12);
+  position: relative;
+  left: 100px;
+  
+
+}
+.doc{
+  
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+ box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(5px); 
+  margin: 0;
+  
+  
+}
+
+th,
+td {
+  font-size: large;
+  padding: 15px 12px;
+  text-align: left;
+  
+}
+
+th {
+  background: rgb(3, 3, 74);
+  color: white;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+tbody tr {
+  transition: background-color 0.2s ease;
+}
+
+tbody tr:hover {
+  background: #eff6ff;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Edit and Delete buttons in a row */
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* =========================
+   MESSAGES
+========================= */
+.error {
+  color: #dc2626;
+  margin: 10px 0;
+}
+
+.success {
+  color: #16a34a;
+  margin: 10px 0;
+}
+
+/* =========================
+   LINKS AND PARAGRAPHS
+========================= */
+.ptag {
+  padding-top: 12px;
+  font-size: 16px;
+  text-align: center;
+}
+
+.linktag {
+  padding-left: 6px;
+  color: #4ab311;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.linktag:hover {
+  color: #268000;
+  text-decoration: underline;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+@media (max-width: 1000px) {
+  .doctor-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    padding: 0 20px;
+  }
+
+  .doctor-form {
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .doctor-table-wrapper {
+    margin-bottom: 30px;
+  }
+}
+
+@media (max-width: 600px) {
+  .htag {
+    font-size: 22px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .doctor-layout {
+    padding: 0 12px;
+  }
+
+  .doctor-form {
+    padding: 20px;
+  }
+
+  .navbar {
+    flex-direction: column;
+    padding: 14px;
+    margin: 0;
+    
+    
+  }
+
+  .navbar div {
+    flex-wrap: wrap;
+    justify-content: center;
+    
+  }
+
+  .row {
+    flex-wrap: wrap;
+  }
+
+  th,
+  td {
+    padding: 10px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
