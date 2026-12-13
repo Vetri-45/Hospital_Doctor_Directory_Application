@@ -302,6 +302,16 @@ tbody tr:last-child {
   gap: 8px;
 }
 
+/* Keeps the Actions column lined up with its row */
+td.row {
+  display: table-cell;
+  white-space: nowrap;
+}
+
+td.row button + button {
+  margin-left: 8px;
+}
+
 /* =========================
    MESSAGES
 ========================= */
@@ -335,6 +345,46 @@ tbody tr:last-child {
 .linktag:hover {
   color: #268000;
   text-decoration: underline;
+}
+
+/* =========================
+   LOGIN / REGISTER
+   Sharp background + see-through box
+========================= */
+body:has(.auth)::before {
+  background: url("/hero.png") left top / cover no-repeat;
+  filter: none;
+  transform: none;
+}
+
+.card.auth {
+  max-width: 340px;
+  margin: 24px auto;
+  padding: 16px 24px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(3px); /* softens only what is behind the box */
+}
+
+.card.auth h2 { margin: 0 0 8px; font-size: 1.3rem; }
+.auth form { gap: 8px; }
+.auth input { padding: 8px 12px; background: rgba(255, 255, 255, 0.75); }
+.auth button { padding: 8px; }
+.auth .ptag { margin: 8px 0 0; padding: 0; font-size: 14px; color: var(--ink); }
+.auth .error,
+.auth .success { margin: 0 0 4px; font-size: 14px; }
+
+/* Wide screens: box sits below the title, on the left */
+@media (min-width: 900px) and (min-aspect-ratio: 4/3) {
+  .card.auth {
+    position: absolute;
+    top: calc(max(100vh, 55vw) * 0.42);
+    left: calc(max(100vw, 182vh) * 0.29);
+    transform: translateX(-50%);
+    width: 340px;
+    margin: 0;
+  }
 }
 
 /* =========================
