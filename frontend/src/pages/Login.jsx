@@ -34,7 +34,7 @@ function Login() {
 
       // Navigate to the previous requested page,
       // or go to the doctor directory by default.
-      const redirectTo = location.state?.from?.pathname || "/doctor";
+      const redirectTo = location.state?.from?.pathname || "/doctors";
       navigate(redirectTo, { replace: true });
     } catch (err) {
       setError(
@@ -51,7 +51,7 @@ function Login() {
     <>
       
 
-      <div className="login">
+      <div className="auth-page">
         <div className="card auth">
           <h2>Login</h2>
 

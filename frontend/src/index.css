@@ -1,16 +1,31 @@
-
 * {
   box-sizing: border-box;
+}
+
+:root {
+  --navy: #1e293b;
+  --ink: #061b47;
+  --blue: #2563eb;
+  --blue-dark: #1d4ed8;
+  --surface: rgba(255, 255, 255, 0.92);
+  --navbar-h: 64px;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
 }
 
 body {
   margin: 0;
   font-family: "Poppins", sans-serif;
   color: #222;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
+  /* One shared background for the whole app.
+     Rename the image to /hero.png (no spaces) and keep it in /public */
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
+    url("/hero.png") center / cover no-repeat fixed;
 }
 
 /* =========================
@@ -21,8 +36,9 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 20px;
-  padding: 16px 24px;
-  background: #1e293b;
+  min-height: var(--navbar-h);
+  padding: 12px 24px;
+  background: var(--navy);
   color: white;
   font-size: 20px;
 }
@@ -39,95 +55,84 @@ body {
 }
 
 /* =========================
-   HEADINGS
+   PAGE CONTAINER
 ========================= */
-.htag {
-  text-align: center;
-  color: #061b47;
-  margin: 30px 16px;
-  padding-top: 30px;
- 
-}
-
-.doc {
-  text-align: center;
-  color: #061b47;
-  margin: 30px 0;
+.container {
+  width: 100%;
+  max-width: 1550px;
+  margin: 0 auto;
+  padding: 0 24px 40px;
 }
 
 /* =========================
-   MAIN DOCTOR PAGE LAYOUT
+   HEADINGS
+========================= */
+.htag,
+.doc {
+  text-align: center;
+  color: var(--ink);
+  margin: 32px 0 24px;
+}
+
+/* =========================
+   AUTH PAGES (Login / Register)
+   Centered on every screen size
+========================= */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: calc(100vh - var(--navbar-h));
+  padding: 24px 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 460px;
+  padding: 32px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(8px);
+}
+
+.auth h2 {
+  text-align: center;
+  margin: 0 0 24px;
+  color: var(--ink);
+}
+
+/* =========================
+   DOCTOR PAGE LAYOUT
    Form LEFT - Table RIGHT
 ========================= */
-
-/* Add className="doctor-layout" to the
-   wrapper containing the form and table. */
 .doctor-layout {
   display: grid;
   grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.8fr);
   align-items: start;
   gap: 32px;
   width: 100%;
-  max-width: 1550px;
-  margin: 30px auto;
-  padding: 0 30px;
+  margin: 0 auto;
 }
 
-/* =========================
-   CARDS
-========================= */
-.card {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  max-width: 500px;
-  margin: 30px auto;
-  padding: 30px;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(8px);
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
+/* If the user is NOT admin there is no form: table takes full width */
+.doctor-layout:has(> .doctor-table-wrapper:only-child) {
+  grid-template-columns: minmax(0, 1fr);
 }
 
-.card:hover {
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
-}
-
-.auth {
-  margin: 30px auto;
-  margin-top: 150px;
-  margin: 30px auto;
-  
-    position: relative;
-    top: 350px;
-    width: 100%;
-    max-width: 500px;
-    right: 400px;
-}
-
-.auth h2 {
-  text-align: center;
-  margin: 0 0 24px;
-}
-
-/* Doctor form card */
 .doctor-form {
-  position: relative;
-  top: 130px;
-  right: 40px;
   display: flex;
   flex-direction: column;
-  gap: 30px;
+  gap: 20px;
   width: 100%;
-  max-width: none;
-  margin: 0;
-  padding: 30px;
+  padding: 28px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.7);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(2px);
+  backdrop-filter: blur(6px);
 }
 
 /* =========================
@@ -153,17 +158,16 @@ input {
   font-family: inherit;
   font-size: 15px;
   outline: none;
-  
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 input:focus {
-  border-color: #2563eb;
+  border-color: var(--blue);
   box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
 }
 
 /* =========================
-   BUTTONS AND ANIMATIONS
+   BUTTONS
 ========================= */
 button {
   display: inline-flex;
@@ -173,26 +177,22 @@ button {
   padding: 12px 20px;
   border: none;
   border-radius: 7px;
-  background: #2563eb;
+  background: var(--blue);
   color: white;
   cursor: pointer;
   font-family: inherit;
   font-size: 14px;
   font-weight: 500;
-  transition:
-    background-color 0.25s ease,
-    transform 0.25s ease,
+  transition: background-color 0.25s ease, transform 0.25s ease,
     box-shadow 0.25s ease;
 }
 
-/* Smooth lift and shadow */
 button:hover:not(:disabled) {
-  background: #1d4ed8;
-  transform: translateY(-3px);
+  background: var(--blue-dark);
+  transform: translateY(-2px);
   box-shadow: 0 6px 15px rgba(37, 99, 235, 0.28);
 }
 
-/* Click animation */
 button:active:not(:disabled) {
   transform: translateY(0) scale(0.97);
   box-shadow: none;
@@ -208,7 +208,6 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Edit button */
 button.secondary {
   background: #64748b;
 }
@@ -218,7 +217,6 @@ button.secondary:hover:not(:disabled) {
   box-shadow: 0 6px 15px rgba(71, 85, 105, 0.25);
 }
 
-/* Delete button */
 button.danger {
   background: #dc2626;
 }
@@ -232,48 +230,41 @@ button.danger:hover:not(:disabled) {
    DOCTOR TABLE
 ========================= */
 .doctor-table-wrapper {
-    width: 100%;
+  width: 100%;
   min-width: 0;
   overflow-x: auto;
-  margin: 0;
   border-radius: 10px;
-  
-  box-shadow: 0 30px 30px rgba(0, 0, 0, 0.12);
-  position: relative;
-  left: 100px;
-  
-
+  background: var(--surface);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
 }
-.doc{
-  
+
+.doctor-table-wrapper > p {
+  padding: 20px;
+  margin: 0;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
- box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
-  backdrop-filter: blur(5px); 
-  margin: 0;
-  
-  
 }
 
 th,
 td {
-  font-size: large;
-  padding: 15px 12px;
+  font-size: 16px;
+  padding: 14px 12px;
   text-align: left;
-  
+  vertical-align: middle;
 }
 
 th {
   background: rgb(3, 3, 74);
   color: white;
-  font-weight: 900;
+  font-weight: 700;
   white-space: nowrap;
 }
 
 tbody tr {
+  border-bottom: 1px solid #e2e8f0;
   transition: background-color 0.2s ease;
 }
 
@@ -281,15 +272,26 @@ tbody tr:hover {
   background: #eff6ff;
 }
 
-tbody tr:last-child td {
+tbody tr:last-child {
   border-bottom: none;
 }
 
-/* Edit and Delete buttons in a row */
+/* Edit / Delete buttons side by side.
+   NOTE: don't put display:flex on the <td> itself (breaks table cells).
+   In Doctor.jsx change  <td className="row">  to  <td><div className="row">…</div></td> */
 .row {
   display: flex;
   align-items: center;
   gap: 8px;
+}
+
+td.row {
+  display: table-cell;
+  white-space: nowrap;
+}
+
+td.row button + button {
+  margin-left: 8px;
 }
 
 /* =========================
@@ -316,7 +318,8 @@ tbody tr:last-child td {
 
 .linktag {
   padding-left: 6px;
-  color: #4ab311;
+  color: #2f8f0a;
+  font-weight: 500;
   text-decoration: none;
   transition: color 0.2s ease;
 }
@@ -327,38 +330,31 @@ tbody tr:last-child td {
 }
 
 /* =========================
-   RESPONSIVE DESIGN
+   RESPONSIVE
 ========================= */
 @media (max-width: 1000px) {
   .doctor-layout {
     grid-template-columns: minmax(0, 1fr);
     gap: 28px;
-    padding: 0 20px;
   }
 
   .doctor-form {
     max-width: 600px;
     margin: 0 auto;
   }
-
-  .doctor-table-wrapper {
-    margin-bottom: 30px;
-  }
 }
 
 @media (max-width: 600px) {
-  .htag {
+  .container {
+    padding: 0 12px 30px;
+  }
+
+  .htag,
+  .doc {
     font-size: 22px;
   }
 
-  .card {
-    padding: 20px;
-  }
-
-  .doctor-layout {
-    padding: 0 12px;
-  }
-
+  .card,
   .doctor-form {
     padding: 20px;
   }
@@ -366,28 +362,20 @@ tbody tr:last-child td {
   .navbar {
     flex-direction: column;
     padding: 14px;
-    margin: 0;
-    
-    
   }
 
   .navbar div {
     flex-wrap: wrap;
     justify-content: center;
-    
-  }
-
-  .row {
-    flex-wrap: wrap;
   }
 
   th,
   td {
     padding: 10px;
+    font-size: 14px;
   }
 }
 
-/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

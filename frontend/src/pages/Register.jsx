@@ -57,7 +57,7 @@ function Register() {
   return (
     <>
     
-
+    <div className="auth-page">
       <div className="card auth">
         <h2>Register</h2>
 
@@ -107,7 +107,7 @@ function Register() {
             Login
           </Link>
         </p>
-      </div>
+      </div></div>
     </>
   );
 }

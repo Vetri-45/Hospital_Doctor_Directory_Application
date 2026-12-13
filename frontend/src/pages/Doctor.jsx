@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useState } from "react";
 import api from "../api/axios";
 import { useAuth } from "../context/AuthContext";
@@ -48,6 +47,7 @@ function Doctor() {
       }
 
       setEditing(null);
+      setError("");
       await loadDoctor();
 
       return true;
@@ -91,7 +91,7 @@ function Doctor() {
       {error && <p className="error">{error}</p>}
 
       <div className="doctor-layout">
-        {/* LEFT SIDE: Doctor Form */}
+        {/* LEFT SIDE: Doctor Form (admin only) */}
         {isAdmin && (
           <DoctorForm
             key={editing?.id ?? "new"}
@@ -106,9 +106,11 @@ function Doctor() {
           {loading ? (
             <p>Loading doctors...</p>
           ) : error && doctor.length === 0 ? (
-            <button type="button" onClick={loadDoctor}>
-              Retry
-            </button>
+            <p>
+              <button type="button" onClick={loadDoctor}>
+                Retry
+              </button>
+            </p>
           ) : doctor.length === 0 ? (
             <p>No doctors found.</p>
           ) : (
@@ -134,22 +136,24 @@ function Doctor() {
                     <td>{d.specialization}</td>
 
                     {isAdmin && (
-                      <td className="row">
-                        <button
-                          type="button"
-                          className="secondary"
-                          onClick={() => setEditing(d)}
-                        >
-                          Edit
-                        </button>
+                      <td>
+                        <div className="row">
+                          <button
+                            type="button"
+                            className="secondary"
+                            onClick={() => setEditing(d)}
+                          >
+                            Edit
+                          </button>
 
-                        <button
-                          type="button"
-                          className="danger"
-                          onClick={() => handleDelete(d.id)}
-                        >
-                          Delete
-                        </button>
+                          <button
+                            type="button"
+                            className="danger"
+                            onClick={() => handleDelete(d.id)}
+                          >
+                            Delete
+                          </button>
+                        </div>
                       </td>
                     )}
                   </tr>
