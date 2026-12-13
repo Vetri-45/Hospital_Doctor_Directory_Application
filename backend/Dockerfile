@@ -12,7 +12,7 @@ RUN mvn clean package -DskipTests -B
 # ---------- Stage 2: run the jar ----------
 FROM eclipse-temurin:21-jre
 WORKDIR /app
-COPY --from=build /app/target/hospitalDocotorDirectory.jar
+COPY --from=build /app/target/*.jar app.jar
 
 EXPOSE 8081
 
