@@ -7,7 +7,6 @@
   --ink: #061b47;
   --blue: #2563eb;
   --blue-dark: #1d4ed8;
-  --surface: rgba(255, 255, 255, 0.92);
   --navbar-h: 64px;
 }
 
@@ -21,11 +20,21 @@ body {
   margin: 0;
   font-family: "Poppins", sans-serif;
   color: #222;
-  /* One shared background for the whole app.
-     Rename the image to /hero.png (no spaces) and keep it in /public */
+  background: #eaf2fb; /* fallback colour */
+}
+
+/* Blurred hospital photo sits behind everything.
+   Keep the image in /public and name it exactly: hero.png */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
   background:
-    linear-gradient(rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.55)),
-    url("/hero.png") center / cover no-repeat fixed;
+    linear-gradient(rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0.45)),
+    url("/hero.png") center / cover no-repeat;
+  filter: blur(10px);
+  transform: scale(1.05); /* hides blurry edges */
 }
 
 /* =========================
@@ -67,11 +76,20 @@ body {
 /* =========================
    HEADINGS
 ========================= */
-.htag,
-.doc {
+.htag {
   text-align: center;
   color: var(--ink);
   margin: 32px 0 24px;
+}
+
+.doc {
+  width: fit-content;
+  margin: 28px auto 20px;
+  padding: 8px 28px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.85);
+  text-align: center;
+  color: var(--ink);
 }
 
 /* =========================
@@ -93,7 +111,7 @@ body {
   max-width: 460px;
   padding: 32px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.8);
   border: 1px solid rgba(255, 255, 255, 0.6);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
   backdrop-filter: blur(8px);
@@ -118,7 +136,7 @@ body {
   margin: 0 auto;
 }
 
-/* If the user is NOT admin there is no form: table takes full width */
+/* Non-admin users have no form: table takes the full width */
 .doctor-layout:has(> .doctor-table-wrapper:only-child) {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -130,7 +148,7 @@ body {
   width: 100%;
   padding: 28px;
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.85);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.12);
   backdrop-filter: blur(6px);
 }
@@ -234,7 +252,7 @@ button.danger:hover:not(:disabled) {
   min-width: 0;
   overflow-x: auto;
   border-radius: 10px;
-  background: var(--surface);
+  background: #fff; /* fully solid so nothing shows through */
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.14);
 }
 
@@ -277,21 +295,11 @@ tbody tr:last-child {
 }
 
 /* Edit / Delete buttons side by side.
-   NOTE: don't put display:flex on the <td> itself (breaks table cells).
-   In Doctor.jsx change  <td className="row">  to  <td><div className="row">…</div></td> */
+   In Doctor.jsx they sit inside <td><div className="row">…</div></td> */
 .row {
   display: flex;
   align-items: center;
   gap: 8px;
-}
-
-td.row {
-  display: table-cell;
-  white-space: nowrap;
-}
-
-td.row button + button {
-  margin-left: 8px;
 }
 
 /* =========================
