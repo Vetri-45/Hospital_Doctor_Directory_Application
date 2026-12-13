@@ -17,29 +17,26 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.HttpStatusEntryPoint;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
-import org.springframework.web.cors.CorsConfiguration;
-import org.springframework.web.cors.CorsConfigurationSource;
-import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
 import com.example.backend.Repository.UserRepo;
 
-@Configuration 
+@Configuration
 public class SecurityConfig {
-      @Bean
+
+    @Bean
     public SecurityFilterChain filterChain(HttpSecurity http, JwtUtil jwtUtil,
                                            UserDetailsService userDetailsService) throws Exception {
         http
             .csrf(csrf -> csrf.disable())
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
-                    .requestMatchers("/api/auth/**").permitAll()
                     .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                     .requestMatchers("/api/health").permitAll()
+                    .requestMatchers("/api/auth/**").permitAll()
                     .requestMatchers(HttpMethod.GET, "/api/doctors/**").hasAnyRole("PATIENT", "DOCTOR")
-
                     .requestMatchers(HttpMethod.POST, "/api/doctors/**").hasRole("DOCTOR")
                     .requestMatchers(HttpMethod.PUT, "/api/doctors/**").hasRole("DOCTOR")
                     .requestMatchers(HttpMethod.DELETE, "/api/doctors/**").hasRole("DOCTOR")
-
                     .anyRequest().authenticated())
             .exceptionHandling(e -> e.authenticationEntryPoint(
                     new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
@@ -49,25 +46,12 @@ public class SecurityConfig {
         return http.build();
     }
 
-    // @Bean
-    // public CorsConfigurationSource corsConfigurationSource() {
-    //     CorsConfiguration config = new CorsConfiguration();
-    //     config.setAllowedOrigins(List.of("http://localhost:5173"));
-    //     config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-    //     config.setAllowedHeaders(List.of("Authorization", "Content-Type"));
-
-    //     UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-    //     source.registerCorsConfiguration("/**", config);
-    //     return source;
-    // }
-
     @Bean
     public UserDetailsService userDetailsService(UserRepo userRepository) {
         return username -> {
             com.example.backend.Modal.User user = userRepository.findByUsername(username)
                     .orElseThrow(() -> new UsernameNotFoundException("User not found: " + username));
 
-           
             return User.withUsername(user.getUsername())
                     .password(user.getPassword())
                     .roles(user.getRole())
@@ -87,5 +71,4 @@ public class SecurityConfig {
         provider.setPasswordEncoder(passwordEncoder);
         return new ProviderManager(provider);
     }
-    
 }
