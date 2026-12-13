@@ -443,3 +443,22 @@ body:has(.auth)::before {
     animation-duration: 0.01ms !important;
   }
 }
+/* =========================
+   SEE-THROUGH BOXES (Doctor page)
+========================= */
+.card.doctor-form,
+.doctor-table-wrapper {
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  backdrop-filter: blur(3px);
+}
+
+.doctor-form input {
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.card.doctor-form {
+  gap: 12px;
+  padding: 20px 24px;
+}
